@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent-glow: rgba(124, 106, 247, 0.18);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-primary text-slate-200 font-sans antialiased overflow-x-hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar        { width: 5px; }
+  ::-webkit-scrollbar-track  { @apply bg-bg-primary; }
+  ::-webkit-scrollbar-thumb  { @apply bg-accent-purple rounded-full; }
+}
+
+@layer components {
+  /* Section wrapper */
+  .section-container {
+    @apply max-w-5xl mx-auto px-6;
+  }
+
+  /* Section eyebrow label */
+  .section-label {
+    @apply font-mono text-xs tracking-widest uppercase text-accent-violet mb-3;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-white leading-tight mb-4;
+  }
+
+  /* Section subtext */
+  .section-sub {
+    @apply text-slate-400 leading-relaxed max-w-xl mb-12;
+  }
+
+  /* Timeline bullet item */
+  .tl-bullet {
+    @apply relative pl-5 text-sm text-slate-400 leading-relaxed
+           before:content-['→'] before:absolute before:left-0 before:top-[3px]
+           before:text-accent-purple before:text-xs;
+  }
+
+  /* Skill tag */
+  .skill-tag {
+    @apply bg-bg-tertiary border border-border-subtle rounded-md px-3 py-1.5
+           text-xs font-mono text-slate-300 cursor-default
+           transition-all duration-200
+           hover:border-accent-purple hover:text-accent-violet hover:bg-[var(--accent-glow)];
+  }
+
+  /* Stack pill */
+  .stack-pill {
+    @apply bg-bg-tertiary border border-border-subtle rounded-full
+           px-2.5 py-0.5 text-[11px] font-mono text-slate-500;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-accent-purple text-white font-medium rounded-lg px-7 py-3.5
+           text-sm transition-all duration-150
+           hover:opacity-90 hover:-translate-y-px active:scale-95;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-transparent text-slate-200 border border-border-muted font-medium
+           rounded-lg px-7 py-3.5 text-sm transition-all duration-200
+           hover:border-accent-purple hover:text-accent-violet;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-bg-secondary border border-border-subtle rounded-xl
+           transition-all duration-200
+           hover:border-accent-purple hover:-translate-y-0.5;
+  }
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #06d6a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Accent glow overlay on card hover */
+.card-glow {
+  position: relative;
+  overflow: hidden;
+}
+.card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, var(--accent-glow), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.card-glow:hover::after {
+  opacity: 1;
+}
